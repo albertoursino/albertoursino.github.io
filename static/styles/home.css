@@ -10,12 +10,17 @@
   height: 100%;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 head {
   display: none;
 }
 
 /* https://greggod.medium.com/css-do-not-put-height-100-on-the-body-html-e36bda3551b3 */
 body {
+  cursor: default;
   background-color: white;
   font-family: monospace;
   margin: 0;
@@ -24,6 +29,7 @@ body {
 .landing-page {
   height: 100vh;
   align-content: center;
+  position: relative;
 }
 
 /* Header */
@@ -74,13 +80,72 @@ body {
 }
 
 .footer .link {
+  display: inline-grid;
+  width: 1.5em;
+  height: 1.5em;
+  place-items: center;
   font-size: calc(13px + 1.7vw);
   color: #323232;
   margin: 0 calc(3px + 1vw);
   position: relative;
+  vertical-align: middle;
+}
+
+.footer button.link {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.email-copy-icon {
+  position: absolute;
+  opacity: 0;
+  transform: scale(0.75);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+.email-copy[data-state="idle"] .email-copy-icon:first-child,
+.email-copy[data-state="copied"] .email-copy-icon:nth-child(2),
+.email-copy[data-state="error"] .email-copy-icon:nth-child(3) {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .footer .link:hover {
+  color: var(--d);
+}
+
+.scroll-cue {
+  right: 10vw;
+}
+
+.scroll-cue,
+.back-to-top {
+  position: absolute;
+  bottom: 2rem;
+  display: grid;
+  width: 3rem;
+  height: 3rem;
+  place-items: center;
+  border: 2px solid #323232;
+  border-radius: 50%;
+  background: white;
+  color: #323232;
+  font-size: 1.25rem;
+  transition:
+    transform 0.2s,
+    color 0.2s,
+    border-color 0.2s;
+}
+
+.scroll-cue:hover,
+.back-to-top:hover {
+  transform: translateY(-0.25rem);
+  border-color: var(--d);
   color: var(--d);
 }
 
@@ -116,6 +181,163 @@ a {
   cursor: pointer;
 }
 
+/* Personal Projects */
+
+.projects {
+  position: relative;
+  min-height: 100vh;
+  box-sizing: border-box;
+  padding: 13vh 10vw 5rem;
+  background: #f7f7f2;
+}
+
+.projects .section-title {
+  margin-top: 0;
+}
+
+.back-to-top {
+  right: 10vw;
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(1rem, 2vw, 2rem);
+  margin-bottom: 3rem;
+}
+
+.project-card {
+  min-height: 15rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  padding: clamp(1.25rem, 2vw, 2rem);
+  border: solid 2px #323232;
+  border-radius: 0.75rem;
+  background: white;
+  color: #323232;
+  font-size: clamp(14px, 1.2vw, 1.25rem);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    border-color 0.2s;
+}
+
+.project-card-unavailable {
+  position: relative;
+  overflow: hidden;
+  cursor: default;
+}
+
+.project-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  filter: blur(0);
+  transition: filter 0.2s;
+}
+
+.project-card-notice {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1.5rem;
+  background: rgb(255 255 255 / 55%);
+  color: #323232;
+  font-size: clamp(16px, 1.5vw, 1.5rem);
+  font-weight: 700;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+  pointer-events: none;
+}
+
+.project-card-unavailable:hover .project-card-content,
+.project-card-unavailable:focus-visible .project-card-content {
+  filter: blur(4px);
+}
+
+.project-card-unavailable:hover .project-card-notice,
+.project-card-unavailable:focus-visible .project-card-notice {
+  opacity: 1;
+}
+
+.project-card:hover {
+  transform: translateY(-0.35rem);
+  border-color: var(--d);
+  box-shadow: 8px 8px 0 var(--e);
+}
+
+.project-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.4em;
+}
+
+.project-card-header h3 {
+  margin: 0;
+  font-size: clamp(18px, 1.8vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.project-card-header i {
+  flex-shrink: 0;
+  margin-top: 0.25rem;
+  transition: transform 0.2s;
+}
+
+.project-card:hover .project-card-header i {
+  transform: translate(0.2rem, -0.2rem);
+}
+
+.project-card p {
+  flex: 1;
+  margin: 1.5rem 0;
+  line-height: 1.5;
+}
+
+.project-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: auto;
+}
+
+.project-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.project-tools span {
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: #fcebf0;
+  color: var(--c);
+  font-size: 0.85em;
+  font-weight: 700;
+}
+
+.project-status {
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: #e5f5e9;
+  color: #218739;
+  font-size: 0.85em;
+  font-weight: 700;
+}
+
+.project-card-single {
+  min-height: 12rem;
+  grid-column: 1 / -1;
+}
+
 /* About Section */
 
 .about {
@@ -124,7 +346,6 @@ a {
 }
 
 .section-title {
-  cursor: default;
   font-size: clamp(30px, 4vw, 4rem);
   margin-bottom: 3vh;
 }
@@ -177,5 +398,23 @@ a {
 @media screen and (max-width: 400px) {
   .title {
     line-break: anywhere !important;
+  }
+}
+
+@media screen and (max-width: 800px) {
+  .projects {
+    padding: 10vh 6vw;
+  }
+
+  .project-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-card {
+    min-height: 12rem;
+  }
+
+  .project-card-single {
+    grid-column: auto;
   }
 }

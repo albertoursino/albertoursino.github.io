@@ -1,92 +1,154 @@
 <!DOCTYPE html>
 
 <html lang="en">
-  <head>
-    <!-- Google tag (gtag.js) -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=G-GTP158FJXH"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
 
-      gtag("config", "G-GTP158FJXH");
-    </script>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Alberto Ursino</title>
-    <link
-      rel="shortcut icon"
-      type="image/png"
-      href="static/favicon/favicon.ico"
-    />
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <link rel="stylesheet" href="static/styles/home.css" />
-  </head>
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-GTP158FJXH"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
 
-  <body>
-    <div class="header"></div>
-    <div class="landing-page">
-      <div class="title">Alberto Ursino</div>
-      <div class="subtitle">
-        I am a passionate Software Engineer from Italy 🍕 who loves coding 💻
-        and automating processes 🤖
-      </div>
-      <div class="footer">
-        <div>
-          <img
-            src="static/images/me.jpg"
-            style="
+    gtag("config", "G-GTP158FJXH");
+  </script>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Alberto Ursino</title>
+  <link rel="shortcut icon" type="image/png" href="static/favicon/favicon.ico" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="static/styles/home.css" />
+</head>
+
+<body>
+  <div class="header"></div>
+  <div class="landing-page" id="top">
+    <div class="title">Alberto Ursino</div>
+    <div class="subtitle">
+      Welcome to my landing page! 🍕
+    </div>
+    <div class="footer">
+      <div>
+        <img src="static/images/me.jpg" style="
               width: calc(1rem + 12vw);
               border-radius: 50%;
-              padding: 0 1rem;
-            "
-            alt="Me"
-          />
-        </div>
-        <div>
-          <a
-            class="github-color link"
-            href="https://www.linkedin.com/in/alberto-ursino-8b3466161/"
-            target="_blank"
-            ><i class="fa-brands fa-linkedin"></i
-          ></a>
-          <a
-            class="github-color link"
-            href="https://github.com/albertoursino"
-            target="_blank"
-            ><i class="fa-brands fa-github"></i
-          ></a>
-          <a
-            class="github-color link"
-            href="https://www.instagram.com/albertoursino/"
-            target="_blank"
-            ><i class="fa-brands fa-instagram"></i
-          ></a>
-          <a
-            class="github-color link"
-            href="mailto:albertoursino98@gmail.com"
-            target="_blank"
-            ><i class="fa-solid fa-envelope"></i
-          ></a>
-          <a
-            class="github-color link"
-            href="https://leetcode.com/u/albertoursino/"
-            target="_blank"
-            ><i class="fa-solid fa-code"></i
-          ></a>
-        </div>
+              border: solid 2px #323232;
+            " alt="Me" />
+      </div>
+      <div>
+        <a class="github-color link" href="https://www.linkedin.com/in/alberto-ursino-8b3466161/" target="_blank"><i
+            class="fa-brands fa-linkedin"></i></a>
+        <a class="github-color link" href="https://github.com/albertoursino" target="_blank"><i
+            class="fa-brands fa-github"></i></a>
+        <a class="github-color link" href="https://www.instagram.com/albertoursino/" target="_blank"><i
+            class="fa-brands fa-instagram"></i></a>
+        <button class="github-color link email-copy" type="button" aria-label="Copy email address" data-state="idle">
+          <i class="email-copy-icon fa-solid fa-envelope" aria-hidden="true"></i>
+          <i class="email-copy-icon fa-solid fa-check" aria-hidden="true"></i>
+          <i class="email-copy-icon fa-solid fa-circle-exclamation" aria-hidden="true"></i>
+        </button>
+        <a class="github-color link" href="https://leetcode.com/u/albertoursino/" target="_blank"><i
+            class="fa-solid fa-code"></i></a>
       </div>
     </div>
-  </body>
+    <a class="scroll-cue" href="#projects" aria-label="Scroll to personal projects">
+      <i class="fa-solid fa-arrow-down"></i>
+    </a>
+  </div>
+
+  <section class="projects" id="projects">
+    <h2 class="section-title">Personal Projects</h2>
+    <div class="project-grid">
+      <!-- Duplicate this card for each project and fill in its details.
+        <a class="project-card" href="PROJECT_LINK" target="_blank" rel="noreferrer">
+          <div class="project-card-header">
+            <h3>PROJECT NAME</h3>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </div>
+          <p>PROJECT DESCRIPTION</p>
+          <div class="project-card-footer">
+            <div class="project-tools">
+              <span>TOOL</span>
+              <span>TOOL</span>
+            </div>
+          </div>
+        </a>
+        -->
+      <a class="project-card" href="https://netzmate.com/en/" target="_blank" rel="noreferrer">
+        <div class="project-card-header">
+          <h3>NetzMate</h3>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </div>
+        <p>Webapp designed to help people finding tennis partners in Austria.</p>
+        <div class="project-card-footer">
+          <div class="project-tools">
+            <span>Django</span>
+          </div>
+          <span class="project-status">Online</span>
+        </div>
+      </a>
+      <article class="project-card project-card-unavailable" tabindex="0">
+        <div class="project-card-content">
+          <div class="project-card-header">
+            <h3>HemApp</h3>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </div>
+          <p>Webapp designed to store and compare blood analysis results.</p>
+          <div class="project-card-footer">
+            <div class="project-tools">
+              <span>Django</span>
+            </div>
+            <span class="project-status">Online</span>
+          </div>
+        </div>
+        <span class="project-card-notice">
+          Only available to my family and friends (for now) 😊
+        </span>
+      </article>
+      <a class="project-card" href="https://www.portafoglioperfetto.it/" target="_blank" rel="noreferrer">
+        <div class="project-card-header">
+          <h3>Portafoglio Perfetto</h3>
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </div>
+        <p>Webapp designed to support financial advisors managing their clients' portfolios.</p>
+        <div class="project-card-footer">
+          <div class="project-tools">
+            <span>Django</span>
+          </div>
+          <span class="project-status">Online</span>
+        </div>
+      </a>
+    </div>
+    <p style="font-size: 1rem;">Reach out if you're curious about something!</p>
+    <a class="back-to-top" href="#top" aria-label="Back to top">
+      <i class="fa-solid fa-arrow-up"></i>
+    </a>
+  </section>
+  <script>
+    const emailCopyButton = document.querySelector(".email-copy");
+    const emailAddress = "albertoursino98@gmail.com";
+
+    emailCopyButton.addEventListener("click", () => {
+      navigator.clipboard
+        .writeText(emailAddress)
+        .then(() => {
+          emailCopyButton.dataset.state = "copied";
+          emailCopyButton.setAttribute("aria-label", "Email copied successfully");
+          window.setTimeout(() => {
+            emailCopyButton.dataset.state = "idle";
+            emailCopyButton.setAttribute("aria-label", "Copy email address");
+          }, 2000);
+        })
+        .catch(() => {
+          emailCopyButton.dataset.state = "error";
+          emailCopyButton.setAttribute("aria-label", "Could not copy email address");
+        });
+    });
+  </script>
+</body>
+
 </html>
