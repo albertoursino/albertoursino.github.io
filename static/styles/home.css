@@ -193,6 +193,7 @@ a {
 
 .projects .section-title {
   margin-top: 0;
+  margin-bottom: calc(3vh + 0.75rem);
 }
 
 .back-to-top {
