@@ -79,6 +79,12 @@ body {
   padding: 0 5vw;
 }
 
+.profile-photo {
+  width: calc(1rem + 12vw);
+  border-radius: 50%;
+  border: solid 2px #323232;
+}
+
 .footer .link {
   display: inline-grid;
   width: 1.5em;
@@ -255,22 +261,6 @@ a {
   pointer-events: none;
 }
 
-.project-card-unavailable:hover .project-card-content,
-.project-card-unavailable:focus-visible .project-card-content {
-  filter: blur(4px);
-}
-
-.project-card-unavailable:hover .project-card-notice,
-.project-card-unavailable:focus-visible .project-card-notice {
-  opacity: 1;
-}
-
-.project-card:hover {
-  transform: translateY(-0.35rem);
-  border-color: var(--d);
-  box-shadow: 8px 8px 0 var(--e);
-}
-
 .project-card-header {
   display: flex;
   align-items: flex-start;
@@ -289,10 +279,6 @@ a {
   flex-shrink: 0;
   margin-top: 0.25rem;
   transition: transform 0.2s;
-}
-
-.project-card:hover .project-card-header i {
-  transform: translate(0.2rem, -0.2rem);
 }
 
 .project-card p {
@@ -396,23 +382,147 @@ a {
 
 /* Media rules */
 
-@media screen and (max-width: 400px) {
-  .title {
-    line-break: anywhere !important;
+@media (hover: hover) {
+  .project-card:hover {
+    transform: translateY(-0.35rem);
+    border-color: var(--d);
+    box-shadow: 8px 8px 0 var(--e);
+  }
+
+  .project-card:hover .project-card-header i {
+    transform: translate(0.2rem, -0.2rem);
+  }
+
+  .project-card-unavailable:hover .project-card-content,
+  .project-card-unavailable:focus-visible .project-card-content {
+    filter: blur(4px);
+  }
+
+  .project-card-unavailable:hover .project-card-notice,
+  .project-card-unavailable:focus-visible .project-card-notice {
+    opacity: 1;
+  }
+}
+
+@media (hover: none) {
+  .project-card-notice {
+    position: static;
+    display: block;
+    margin-top: 1rem;
+    padding: 0;
+    background: none;
+    font-size: inherit;
+    text-align: left;
+    opacity: 1;
+  }
+
+  .project-card-unavailable .project-card-header i {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 800px), screen and (max-height: 500px) and (hover: none) {
+  .landing-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 1fr auto 1fr;
+    align-content: stretch;
+    row-gap: 0.75rem;
+    box-sizing: border-box;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    min-height: 100dvh;
+    padding: 2rem 1rem;
+    text-align: center;
+  }
+
+  .landing-intro {
+    grid-row: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .landing-page .title {
+    position: static;
+    padding: 0;
+    font-size: clamp(2rem, 8vw, 4.5rem);
+  }
+
+  .subtitle {
+    padding: 0;
+    font-size: clamp(1rem, 4vw, 1.5rem);
+  }
+
+  .footer {
+    position: static;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 0;
+  }
+
+  .profile-photo {
+    display: block;
+    width: clamp(5rem, 22vw, 8rem);
+  }
+
+  .footer .link {
+    width: 44px;
+    height: 44px;
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .scroll-cue {
+    position: static;
+    grid-row: 3;
+    place-self: end;
+  }
+}
+
+@media screen and (max-height: 500px) and (hover: none) {
+  .landing-page {
+    row-gap: 0.5rem;
+    padding-block: 1rem;
+  }
+
+  .landing-intro {
+    gap: 0.5rem;
+  }
+
+  .landing-page .title {
+    font-size: 2rem;
+  }
+
+  .footer {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .profile-photo {
+    width: 4rem;
   }
 }
 
 @media screen and (max-width: 800px) {
   .projects {
-    padding: 10vh 6vw;
+    padding: 3rem 1rem 2rem;
   }
 
   .project-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .project-card {
-    min-height: 12rem;
+    min-height: auto;
+  }
+
+  .back-to-top {
+    position: static;
+    margin-inline-start: auto;
   }
 
   .project-card-single {
